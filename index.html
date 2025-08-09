@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Showcase Gallery</title>
+<style>
+  /* CSS Variables for light and dark themes */
+  :root {
+    --bg-color-light: #f9f9f9;
+    --text-color-light: #222;
+    --card-bg-light: #fff;
+    --shadow-light: rgba(0,0,0,0.1);
+
+    --bg-color-dark: #121212;
+    --text-color-dark: #eee;
+    --card-bg-dark: #1e1e1e;
+    --shadow-dark: rgba(0,0,0,0.6);
+  }
+
+  /* Base styles */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body.dark {
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-dark);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #ddd;
+    transition: border-color 0.4s ease;
+  }
+
+  body.dark header {
+    border-color: #333;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  /* Toggle button */
+  .toggle-btn {
+    background: none;
+    border: 2px solid currentColor;
+    border-radius: 20px;
+    padding: 0.25rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .toggle-btn:hover {
+    background-color: currentColor;
+    color: var(--bg-color-light);
+  }
+
+  body.dark .toggle-btn:hover {
+    color: var(--bg-color-dark);
+    background-color: currentColor;
+  }
+
+  /* Gallery grid */
+  .gallery {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  /* Product card */
+  .card {
+    background-color: var(--card-bg-light);
+    box-shadow: 0 3px 8px var(--shadow-light);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      box-shadow 0.3s ease,
+      transform 0.3s ease,
+      background-color 0.4s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.dark .card {
+    background-color: var(--card-bg-dark);
+    box-shadow: 0 3px 8px var(--shadow-dark);
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px var(--shadow-light);
+  }
+
+  body.dark .card:hover {
+    box-shadow: 0 10px 25px var(--shadow-dark);
+  }
+
+  /* Product image */
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  /* Product info */
+  .card-content {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .product-name {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .product-desc {
+    font-size: 0.9rem;
+    color: #666;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+    transition: color 0.4s ease;
+  }
+
+  body.dark .product-desc {
+    color: #bbb;
+  }
+
+  .product-price {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2c7a7b;
+    transition: color 0.4s ease;
+  }
+
+  body.dark .product-price {
+    color: #4fd1c5;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Product Showcase</h1>
+    <button class="toggle-btn" aria-label="Toggle dark mode">Dark Mode</button>
+  </header>
+
+  <main class="gallery" aria-label="Product gallery">
+    <article class="card" tabindex="0">
+      <img src="https://picsum.photos/id/1011/400/300" alt="Mountain Bike" />
+      <div class="card-content">
+        <h2 class="product-name">Mountain Bike</h2>
+        <p class="product-desc">A rugged bike designed for off-road trails and tough terrain.</p>
+        <p class="product-price">$799</p>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <img src="https://picsum.photos/id/1040/400/300" alt="Wireless Headphones" />
+      <div class="card-content">
+        <h2 class="product-name">Wireless Headphones</h2>
+        <p class="product-desc">Noise-cancelling over-ear headphones with crystal clear sound.</p>
+        <p class="product-price">$299</p>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <img src="https://picsum.photos/id/1050/400/300" alt="Smart Watch" />
+      <div class="card-content">
+        <h2 class="product-name">Smart Watch</h2>
+        <p class="product-desc">Track your fitness and notifications with this sleek smartwatch.</p>
+        <p class="product-price">$199</p>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <img src="https://picsum.photos/id/1060/400/300" alt="Gaming Laptop" />
+      <div class="card-content">
+        <h2 class="product-name">Gaming Laptop</h2>
+        <p class="product-desc">High performance laptop designed for the latest games.</p>
+        <p class="product-price">$1499</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const toggleBtn = document.querySelector('.toggle-btn');
+    const body = document.body;
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      if(body.classList.contains('dark')) {
+        toggleBtn.textContent = 'Light Mode';
+      } else {
+        toggleBtn.textContent = 'Dark Mode';
+      }
+    });
+  </script>
+</body>
+</html>
